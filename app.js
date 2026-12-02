@@ -7,6 +7,7 @@
   var SOON = [{ code: 'ta', name: 'தமிழ்', eng: 'Tamil' }];
   var IMG = window.LUZ_IMG_BASE || D.imgBase || '';   // folder (or web address) that holds img/, thumb/, nani.jpg, cover.jpg
   var U = function (p) { var m = window.LUZ_IMAGES; return (m && m[p]) || (IMG + p); };   // the single-file build embeds the pictures in window.LUZ_IMAGES
+  var JAIN_URL = 'https://shivtranslators.com/jain-mantras-sign-up/';   // sign-up page of the second free book
   var $app = document.getElementById('app'), $toast = document.getElementById('toast');
 
   /* ---------- tiny helpers ---------- */
@@ -218,6 +219,8 @@
       '<button type="button" class="btn ghost" data-act="share" data-fid="share">' + ic('share', 20) + '<span>' + esc(t('share')) + '</span></button>' +
       '<section class="card"><div class="lbl">' + esc(t('copyTitle')) + '</div><p class="small" lang="' + S.lang + '">' + esc(t('copyright')) + '</p><p class="note">' + esc(t('jinvani')) + '</p>' +
       '<a href="' + esc(D.book.site) + '" target="_blank" rel="noopener" class="small" style="font-weight:700;display:flex;align-items:center;min-height:44px">www.shivtranslators.com</a></section>' +
+      '<section class="card"><div class="lbl">' + esc(t('alsoFree')) + '</div><div class="bookrow"><img src="' + U('cover-jain.jpg') + '" alt="" width="112" height="175"><div><b lang="en">Jain Mantras &amp; Sacred Traditions</b><i>' + esc(t('jainSub')) + '</i></div></div>' +
+      '<a class="btn ghost" href="' + esc(JAIN_URL) + '" target="_blank" rel="noopener">' + ic('book', 20) + '<span>' + esc(t('getFree')) + '</span></a></section>' +
       '<section class="card"><div class="lbl">' + esc(t('nextBook')) + '</div><div class="bookrow"><img src="' + U('cover-path.jpg') + '" alt="" width="112" height="175"><div><b lang="en">The Path of Shrimad Rajchandra</b><i>' + esc(t('inReview')) + '</i></div></div></section>' };
   }
 
