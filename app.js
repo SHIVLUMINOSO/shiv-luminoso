@@ -3,6 +3,7 @@
 (function () {
   'use strict';
   var D = window.LUZ_DATA, UI = window.LUZ_UI;
+  var NV = (window.LUZ_NAV && window.LUZ_NAV.planets) || [];   // Navagraha mantras from navagraha.js (the book, Part Seven)
   var LANGS = ['en', 'hi', 'gu', 'es', 'pt', 'it'];     // live languages
   var SOON = [{ code: 'ta', name: 'தமிழ்', eng: 'Tamil' }];
   var IMG = window.LUZ_IMG_BASE || D.imgBase || '';   // folder (or web address) that holds img/, thumb/, nani.jpg, cover.jpg
@@ -78,6 +79,19 @@
       '<a class="btn" href="' + (x ? base + (n + 1) : '#') + '"' + (x ? '' : ' aria-disabled="true" tabindex="-1"') + '><span>' + esc(t('next')) + '</span>' + ic('next', 18) + '</a></div>';
   }
 
+  /* ---------- Navagraha: the mantra of the day ---------- */
+  var navToday = function () { var d = new Date().getDay(); for (var i = 0; i < NV.length; i++) if (NV[i].d === d) return i + 1; return 1; };
+  var clampNav = function (x) { x = parseInt(x, 10); return x >= 1 && x <= NV.length ? x : navToday(); };
+  var nvScript = function (o) { return S.lang === 'gu' ? o.gu : o.dev; };   // Gujarati script for Gujarati readers, Devanagari for everyone else
+  var nvTk = function (p) { return S.lang === 'gu' ? p.t.gu : S.lang === 'hi' ? p.t.dev : p.t.lat; };
+  var nvDay = function (p) {
+    if (p.d === null) return t(p.k === 'rahu' ? 'navNorth' : 'navSouth');
+    var s = '';
+    try { s = new Intl.DateTimeFormat(S.lang, { weekday: 'long' }).format(new Date(2024, 0, 7 + p.d)); } catch (e) {}   // 7 Jan 2024 was a Sunday
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  };
+  var nvMantra = function (m) { return '<div class="sa nvm" lang="sa">' + esc(nvScript(m)) + '</div><div class="pron" lang="sa-Latn">' + esc(m.lat) + '</div>'; };
+
   /* ---------- views ---------- */
   function vHome() {
     var n = todayN(), v = verse(n);
@@ -85,6 +99,8 @@
       '<div class="hero"><h1>Bhaktamar Stotra</h1><div class="hd" lang="sa">' + esc(sc('भक्तामर स्तोत्र')) + '</div><p>' + esc(t('tagline')) + '</p></div>' +
       '<section class="card" aria-label="' + esc(t('today')) + '"><div class="lbl">' + esc(t('today')) + ' · ' + pad(n) + '</div><div class="sa" lang="sa">' + lines(v.sa) + '</div>' +
       '<a class="btn" href="#verse-' + n + '">' + esc(t('readVerse', { n: n })) + '</a></section>' +
+      (NV.length ? '<section class="card" aria-label="' + esc(t('navToday')) + '"><div class="lbl">' + esc(t('navToday')) + '</div><div class="nvh">' + esc(nvDay(NV[navToday() - 1]) + ' · ' + NV[navToday() - 1].n[S.lang]) + '</div><div class="sa nvm" lang="sa">' + esc(nvScript(NV[navToday() - 1].m)) + '</div>' +
+      '<a class="btn" href="#navagraha">' + esc(t('navOpen')) + '</a></section>' : '') +
       '<div class="tiles"><a class="tile" href="#verses">' + ic('verses', 26) + '<span>' + esc(t('cardVerses')) + '</span></a>' +
       '<a class="tile" href="#yantras">' + ic('yantra', 26) + '<span>' + esc(t('cardYantras')) + '</span></a>' +
       '<a class="tile" href="#memory">' + ic('heart', 26) + '<span>' + esc(t('cardStory')) + '</span></a></div>' +
@@ -179,6 +195,23 @@
       '<div><h1 tabindex="-1">' + esc(t('cardYantras')) + '</h1></div><div class="ygrid">' + g + '</div>' };
   }
 
+  function vNav(n) {
+    var p = NV[n - 1], today = navToday(), L = S.lang;
+    var list = NV.map(function (q, i) {
+      return '<a class="nvrow' + (i + 1 === n ? ' on' : '') + '" href="#navagraha-' + (i + 1) + '"><span class="nvdot" style="background:' + q.c + '"></span><span class="nvtx"><b lang="' + L + '">' + esc(q.n[L]) + '</b><i lang="' + L + '">' + esc(nvDay(q) + ' · ' + nvTk(q)) + '</i></span>' +
+        (i + 1 === today ? '<span class="tag">' + esc(t('navTag')) + '</span>' : '') + '</a>';
+    }).join('');
+    var extra = (p.k === 'mars' ? '<p class="note" lang="' + L + '">' + esc(t('navMars')) + '</p>' : '') +
+      (p.a ? '<p class="note" lang="' + L + '" style="text-align:center;margin-top:6px">' + esc(t('navKetu')) + '</p>' + nvMantra(p.a.m) : '');
+    return { title: t('navTitle') + ' · ' + p.n[L], nav: 'home', top: topSub('#home', t('navTitle')), swipe: '#navagraha-', n: n, max: NV.length, html:
+      '<h1 class="ttl" tabindex="-1" style="font-size:1.875rem" lang="' + L + '">' + esc(p.n[L]) + '</h1>' +
+      '<section class="card"><div class="lbl">' + esc(nvDay(p) + (n === today ? ' · ' + t('navTag') : '')) + '</div><div class="nvh" lang="' + L + '">' + esc(nvTk(p)) + '</div>' + nvMantra(p.m) + extra + '</section>' +
+      '<section class="card"><div class="lbl">' + esc(t('navLine')) + '</div>' + nvMantra(p.p) + '</section>' +
+      counterHtml() +
+      '<section class="card"><p class="body" lang="' + L + '">' + esc(t('navNote')) + '</p><p class="body" lang="' + L + '">' + esc(t('navNote2')) + '</p></section>' +
+      '<section class="card"><div class="lbl">' + esc(t('navAll')) + '</div><div class="nvlist">' + list + '</div></section>' +
+      pager(n, '#navagraha-', NV.length) };
+  }
   function vMemory() {
     var L = S.lang, M = D.memory, d = M.dedication[L], st = M.story[L];
     return { title: t('memoryTitle'), nav: 'home', top: topSub('#home', t('memoryTitle')), html:
@@ -273,6 +306,7 @@
       case 'yantra': return vYantra(clampN(p.n));
       case 'practice': return vPractice(clampN(p.n));
       case 'yantras': return vYantras();
+      case 'navagraha': return NV.length ? vNav(clampNav(p.n)) : vHome();
       case 'memory': return vMemory();
       case 'language': return vLanguage();
       case 'book': return vBook();
