@@ -15,7 +15,7 @@ Download this folder and open `index.html`.
 ## What is in this folder
 - `index.html` is the page. `app.js` holds the screens, `styles.css` and `fonts.css` the look, and `fonts/` the bundled fonts.
 - `data.js` holds all the verses and text. `strings.js` holds the words on the buttons and labels.
-- `img/` has the 48 yantras (large), `thumb/` the same yantras (small), and `cover.jpg` and `nani.jpg` the two pictures.
+- `img/` has the 48 yantras (large), `thumb/` the same yantras (small), and `cover.jpg` and `nani.jpg` the two pictures, and `cover-path.jpg` the cover of the next book (The Path of Shrimad Rajchandra), shown on the Book screen.
 - `book/` has the 508 pages of the free book as pictures (`p001.webp` to `p508.webp`), opened one page at a time by the app's book reader. They are the pages of the book, which may be read, printed and shared free exactly as it is, with its copyright page (page 2).
 - `music/` has the calm meditation background music (about 3.5 minutes, plays in a loop). The melody, timing and mix were composed for this app. The instrument sound is a real hang drum recording, "Hang D minor" from the FreePats project (CC0 1.0 public domain), recorded in 2017 at Medialab-Prado, Madrid, by Gonzalo and Roberto, played by Mar. Thank you to them. It stays silent until a visitor taps the music button.
 
