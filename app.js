@@ -376,20 +376,20 @@
     else toast(url);
   }
 
-  /* ---------- listen: the full Bhaktamar Stotra recited by Narendra Salecha, played from YouTube with his permission.
-     Nothing from YouTube loads until the visitor taps Play. There is no audio file in this app, so there is nothing to download from it. ---------- */
-  var LISTEN_ID = 'cDir8-XJpkk', LISTEN_URL = 'https://youtu.be/' + LISTEN_ID;
+  /* ---------- listen: the full Bhaktamar Stotra recited by Narendra Salecha, played with his permission.
+     Nothing from Audiomack loads until the visitor taps Play. There is no audio file in this app, so there is nothing to download from it. ---------- */
+  var LISTEN_AM = 'https://audiomack.com/narendra-salecha/song/bhaktamer-stotra-in-15mins', LISTEN_AM_EMBED = 'https://audiomack.com/embed/song/narendra-salecha/bhaktamer-stotra-in-15mins';
   function listenCard() {
     return '<section class="card listen" aria-label="' + esc(t('listen')) + '"><div class="lbl">' + esc(t('listen')) + '</div>' +
       '<div class="lt">' + esc(t('listenTitle')) + '</div>' +
       '<p class="body">' + esc(t('listenNote')) + '</p>' +
       '<div id="lbox"><button type="button" class="btn" data-act="listen" data-fid="listen">' + ic('music', 20) + '<span>' + esc(t('listenPlay')) + '</span></button></div>' +
-      '<p class="small">' + esc(t('listenBy')) + ' <a href="' + LISTEN_URL + '" target="_blank" rel="noopener noreferrer">' + esc(t('listenYt')) + '</a></p></section>';
+      '<p class="small">' + esc(t('listenBy')) + '<br><a href="' + LISTEN_AM + '" target="_blank" rel="noopener noreferrer">' + esc(t('listenAm')) + '</a></p></section>';
   }
   function listenPlay() {
     if (MUSIC.on) toggleMusic();   // the calm drone stops so the two do not play together
     var box = document.getElementById('lbox'); if (!box) return;
-    box.innerHTML = '<div class="lframe"><iframe src="https://www.youtube-nocookie.com/embed/' + LISTEN_ID + '?autoplay=1&rel=0&playsinline=1" title="' + esc(t('listenTitle')) + '" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>';
+    box.innerHTML = '<div class="laud"><iframe src="' + LISTEN_AM_EMBED + '" title="' + esc(t('listenTitle')) + '" scrolling="no" allow="autoplay" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
   }
 
   /* ---------- music: an original calm drone, silent until the visitor taps the button ---------- */
