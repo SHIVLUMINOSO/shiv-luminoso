@@ -382,6 +382,7 @@
   function listenCard() {
     return '<section class="card listen" aria-label="' + esc(t('listen')) + '"><div class="lbl">' + esc(t('listen')) + '</div>' +
       '<div class="lt">' + esc(t('listenTitle')) + '</div>' +
+      '<p class="body">' + esc(t('listenNote')) + '</p>' +
       '<div id="lbox"><button type="button" class="btn" data-act="listen" data-fid="listen">' + ic('music', 20) + '<span>' + esc(t('listenPlay')) + '</span></button></div>' +
       '<p class="small">' + esc(t('listenBy')) + ' <a href="' + LISTEN_URL + '" target="_blank" rel="noopener noreferrer">' + esc(t('listenYt')) + '</a></p></section>';
   }
