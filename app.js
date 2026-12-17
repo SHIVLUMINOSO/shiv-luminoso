@@ -126,6 +126,7 @@
   function vVerses() {
     return { title: t('versesTitle'), nav: 'verses', top: '<header class="top home"><div class="lbl lat" style="text-align:left">Bhaktamar Stotra</div><div class="tools">' + musicBtn() + langPill() + '</div></header>', html:
       '<div><h1 tabindex="-1">' + esc(t('versesTitle')) + '</h1><p class="note">' + esc(t('tapToRead')) + '</p></div>' +
+      listenCard() +
       '<div><label class="vh" for="q">' + esc(t('searchLabel')) + '</label><input id="q" class="search" type="search" autocomplete="off" placeholder="' + esc(t('search')) + '" value="' + esc(S.q) + '"></div>' +
       '<div class="list" id="list">' + rows(S.q) + '</div>' };
   }
@@ -375,6 +376,21 @@
     else toast(url);
   }
 
+  /* ---------- listen: the full Bhaktamar Stotra recited by Narendra Salecha, played from YouTube with his permission.
+     Nothing from YouTube loads until the visitor taps Play. There is no audio file in this app, so there is nothing to download from it. ---------- */
+  var LISTEN_ID = 'cDir8-XJpkk', LISTEN_URL = 'https://youtu.be/' + LISTEN_ID;
+  function listenCard() {
+    return '<section class="card listen" aria-label="' + esc(t('listen')) + '"><div class="lbl">' + esc(t('listen')) + '</div>' +
+      '<div class="lt">' + esc(t('listenTitle')) + '</div>' +
+      '<div id="lbox"><button type="button" class="btn" data-act="listen" data-fid="listen">' + ic('music', 20) + '<span>' + esc(t('listenPlay')) + '</span></button></div>' +
+      '<p class="small">' + esc(t('listenBy')) + ' <a href="' + LISTEN_URL + '" target="_blank" rel="noopener noreferrer">' + esc(t('listenYt')) + '</a></p></section>';
+  }
+  function listenPlay() {
+    if (MUSIC.on) toggleMusic();   // the calm drone stops so the two do not play together
+    var box = document.getElementById('lbox'); if (!box) return;
+    box.innerHTML = '<div class="lframe"><iframe src="https://www.youtube-nocookie.com/embed/' + LISTEN_ID + '?autoplay=1&rel=0&playsinline=1" title="' + esc(t('listenTitle')) + '" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>';
+  }
+
   /* ---------- music: an original calm drone, silent until the visitor taps the button ---------- */
   var MUSIC = { on: false, els: [], cur: 0, next: null, timer: 0, ramp: 0, gain: 0, away: false };
   var XFADE = 6, VOL = 0.8;     // the file fades out and in over 6 seconds; the next copy starts as the last one fades
@@ -445,6 +461,7 @@
     else if (a === 'rdzoom') { S.rdBig = !S.rdBig; render(true); }
     else if (a === 'rdretry') { var im = document.getElementById('rdimg'); if (im && cur && cur.n) { document.getElementById('rdfail').hidden = true; im.src = pageUrl(cur.n) + '?r=' + Date.now(); } }
     else if (a === 'music') toggleMusic();
+    else if (a === 'listen') listenPlay();
     else if (a === 'back') { if (history.length > 1) history.back(); else location.hash = '#home'; }
   });
   document.addEventListener('change', function (e) {

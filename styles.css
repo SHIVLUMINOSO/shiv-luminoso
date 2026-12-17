@@ -206,3 +206,8 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-use
 .nvtx b{display:block;font:600 1.125rem/1.2 var(--serif)}
 .nvtx i{display:block;font:italic 500 1rem/1.3 var(--serif);color:var(--deep)}
 .is-hi .nvtx b,.is-gu .nvtx b,.is-hi .nvtx i,.is-gu .nvtx i{font-family:var(--deva);font-style:normal}
+
+.listen .lt{font:600 1.0625rem/1.4 var(--serif)}
+.listen .lframe{position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000}
+.listen .lframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.listen .small a{color:var(--deep);text-decoration:underline}
